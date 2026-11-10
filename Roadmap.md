@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (14)
+## Open issues (15)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#21](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/21) T11 \(optional\): Limit line tools _(tool, needs-hardware, optional, plan-approved)_
@@ -20,6 +20,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
 - [#128](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/128) VXI-11 SRQ: implement the interrupt channel and find what makes the analyzer raise it _(plan-approved)_
 - [#133](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/133) measure: span left at 8 MHz once after harmonics then TOI although restore reported success _(plan-approved)_
+- [#134](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/134) Release 0.3.0 _(plan-approved)_
 
 ## Completed issues (58)
 

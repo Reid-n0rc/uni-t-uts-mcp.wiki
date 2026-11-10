@@ -63,7 +63,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#72](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/72) VXI-11 V2: Dependency-free ONC RPC/XDR client and portmapper, with fake RPC server _(foundation, plan-approved)_
 - [#73](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/73) VXI-11 V3: VXI-11 core channel client and fake VXI-11 instrument _(foundation, plan-approved)_
 - [#74](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/74) VXI-11 V4: Wire VXI-11 as a selectable transport; blocking *OPC? sweep sync _(foundation, needs-hardware, plan-approved)_
-- [#80](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/80) Replace the "deaf" jargon with plain wording (site, docs, wiki) _(docs, plan-approved)_
+- [#80](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/80) Replace the old single-sweep jargon with plain wording (site, docs, wiki) _(docs, plan-approved)_
 - [#82](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/82) Site: reframe the "field notes" section around what the server does for you _(docs, plan-approved)_
 - [#83](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/83) Install: make every instruction truthful today, plus a config printer _(docs, plan-approved)_
 - [#84](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/84) Release 0.1.0 prep: dry run, checklist, npm/Docker (publish gated on maintainer go-ahead) _(docs, plan-approved)_

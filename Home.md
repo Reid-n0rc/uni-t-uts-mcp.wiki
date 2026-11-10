@@ -2,13 +2,13 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that lets an AI assistant control a **UNI-T UTS series spectrum analyzer** (UTS1000B/T, UTS3000B) over your local network. It talks SCPI over VXI-11 when the analyzer offers it, or over a raw TCP socket (port 5025), so there are no VISA drivers to install.
 
-> **Status:** release **v0.2.0** is out. It has 33 tools in 9 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. Markers and measurements are not implemented yet (see the [Roadmap](Roadmap)). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
+> **Status:** release **v0.2.0** is out. It has 34 tools in 9 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. Markers and measurements are not implemented yet (see the [Roadmap](Roadmap)). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
 
 ## What you can do today
 
 | Group | Tools |
 |-------|-------|
-| Connection | `connect`, `disconnect`, `identify` |
+| Connection | `connect`, `discover_instruments`, `disconnect`, `identify` |
 | Raw SCPI | `scpi_query`, `scpi_command` |
 | Frequency | `get_frequency`, `set_frequency` |
 | Amplitude | `get_amplitude`, `set_amplitude` |

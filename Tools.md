@@ -1,123 +1,194 @@
 # Tools
 
-All 20 tools, grouped. This page summarizes the repository's [tools-reference.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/tools-reference.md), which is the authoritative reference. SCPI syntax for each command is in the [programming guide](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md).
+> This page is generated from [docs/tools-reference.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/tools-reference.md) in the repository on every change to `main`. Do not edit it here; change that file in a pull request.
 
-## Rules that apply to every tool
-
-- **Tools never throw.** Failures come back as error results with an actionable message that names the command involved. A timeout names the command; a malformed reply quotes the reply.
-- **Setters validate first.** Invalid input is rejected before anything is sent. Then the server clears the instrument's error queue (`*CLS`), sends each command synced with `*OPC?`, checks `:SYSTem:ERRor?`, reads the state back and reports differences in `warnings`.
-- **The analyzer clamps silently.** An out-of-range value is not an error on this instrument. The read-back tells you what it actually took, for example `stop_hz adjusted by the instrument: requested 9000000000 Hz, now 3600000000 Hz`.
-- **Instrument errors** are returned with their code and text, and say the settings may be partially applied.
-- **Read-only tools** (every `get_*`, `identify`, `scpi_query`) are marked with `readOnlyHint`.
-- **Units:** frequencies are in Hz, levels in dBm unless a different power unit is selected, times in seconds.
+Tools are added as the roadmap (issue #1) progresses. Hardware verification status is in [verified-hardware.md](Instrument-Behavior).
 
 ## Connection
 
-| Tool | What it does |
-|------|--------------|
-| `connect` | Connect over raw SCPI/TCP and verify with `*IDN?`. Optional `host` (hostname or IP) and `port` (1-65535); defaults come from `UTS_IP` / `UTS_PORT` (then 5025) |
-| `disconnect` | Disconnect; safe when not connected |
-| `identify` | Read `*IDN?`. A reply that is empty or does not have four comma-separated fields is an error that quotes the reply |
+### `connect`
 
-If `UTS_IP` is set the server connects automatically at startup; a failed auto-connect is logged and does not stop the server.
+Connect to a UNI-T UTS analyzer over raw SCPI/TCP (the default), VXI-11, or `auto`. Verifies the link with `*IDN?` and returns the transport in use and the identification string:
+
+```
+Connected to 192.168.1.100:5025
+Transport: raw SCPI over TCP
+Device: UNI-T,UTS3036B,<serial>,<firmware>
+```
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `host` | string | No | `UTS_IP` env var | Hostname or IP address (letters, digits, `.`, `-`, `_`, `:` only) |
+| `port` | integer 1-65535 | No | `UTS_PORT` env var, then `5025` | TCP port of the raw transport. VXI-11 finds its own port through the portmapper (TCP port 111), so an explicit `port` together with `transport: "vxi11"` is an error |
+| `transport` | `raw`, `vxi11` or `auto` | No | `UTS_TRANSPORT` env var, then `raw` | `raw`: raw SCPI over TCP. `vxi11`: VXI-11 core channel; fails if it cannot be opened. `auto`: VXI-11 if the portmapper on port 111 registers the VXI-11 core program and the link opens, otherwise raw (the reason for the fallback is logged to stderr and shown in the `Transport:` line) |
+
+The VXI-11 device name comes from `UTS_VXI11_DEVICE` (default `inst0`; 1 to 64 characters from letters, digits and `. _ , -`). An invalid `transport`, `UTS_TRANSPORT` or `UTS_VXI11_DEVICE` is an error that names the offending value or variable and sends nothing. Error and timeout messages name the transport when it is not raw, for example `Query timeout after 5000ms for command: :FOO? (over VXI-11)`. Over VXI-11 a blocking `*OPC?` read is used to wait for a sweep (see `single_sweep`).
+
+If `UTS_IP` is set, the server also connects automatically at startup, using `UTS_TRANSPORT` and `UTS_VXI11_DEVICE`; a failed auto-connect is logged to stderr and does not stop the server.
+
+### `disconnect`
+
+Disconnect from the analyzer. Safe to call when not connected. No parameters.
+
+### `identify`
+
+Query `*IDN?` (manufacturer, model, serial number, firmware version). Read-only. No parameters. The output ends with a `Transport:` line naming the transport in use (raw SCPI over TCP or VXI-11). An empty reply or one without four comma-separated fields is an error that quotes the reply.
 
 ## Raw SCPI
 
-Escape hatches for commands that do not have a dedicated tool.
+Escape hatches for commands without a dedicated tool. Syntax is in [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md).
 
 ### `scpi_query`
 
-Send **one** SCPI query (it must end in `?`) and return the reply. Read-only: anything that is not a single query is refused.
+Send **one** SCPI query (must end in `?`) and return the reply. Read-only: anything that is not a single query is refused (use `scpi_command`). Unsupported queries get no reply from the instrument and time out.
 
-| Parameter | Description |
-|-----------|-------------|
-| `command` | e.g. `*IDN?`, `:SWEep:POINts?` |
-| `timeout_ms` | 1-120000; default 5000 (text) or 30000 (block) |
-| `reply` | `text` (default) or `block` to read an IEEE 488.2 `#` binary block, returned as base64 (first 64 KiB shown; larger replies are marked truncated) |
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `command` | string | Yes | | e.g. `*IDN?`, `:SWEep:POINts?` |
+| `timeout_ms` | integer 1-120000 | No | 5000 (text), 30000 (block) | Reply timeout |
+| `reply` | `text` \| `block` | No | `text` | `block` reads an IEEE 488.2 `#` binary block and returns it as base64 (first 64 KiB shown; larger replies are marked truncated) |
 
-Only one query per call: the analyzer answers a `;`-joined line of queries with a single reply. Unsupported queries get no reply and time out, and the instrument then ignores the next few seconds of traffic (see [Instrument Behavior](Instrument-Behavior)).
+Only one query per call: on the UTS3036B a `;`-joined line of queries is answered with a single reply, which would be misread as the answer to the next query.
 
 ### `scpi_command`
 
-Send a command with no reply. Queries are refused. Like every setter it clears the error queue, syncs with `*OPC?` and then checks `:SYSTem:ERRor?`, so an error such as `-131 Invalid suffix` is returned naming the command.
+Send a SCPI command with no reply expected. Queries are refused (use `scpi_query`). Like every setter, it clears the error queue (`*CLS`), sends the command synced with `*OPC?` and then checks `:SYSTem:ERRor?`; an error reported by the instrument (for example `-131 Invalid suffix`) is returned as an error result naming the command.
 
-| Parameter | Description |
-|-----------|-------------|
-| `command` | e.g. `:FREQuency:CENTer 1 GHz` |
-| `confirm` | Must be `true` to send a command on the safety denylist (see [Safety and Security](Safety-and-Security)). Only set it with the user's approval |
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `command` | string | Yes | | e.g. `:FREQuency:CENTer 1 GHz` |
+| `confirm` | boolean | No | `false` | Required to send a command on the safety denylist: `*RST`, `*SAV`, `:SYSTem:DEFault`, `:SYSTem:LOCK`, `:KEY:*:LOCK`, `:SYSTem:COMMunicate:LAN:*` setters, `:SYSTem:CONFigure`, `:MMEMory:STORe`. Only set with the user's approval |
 
 Commands containing CR/LF, control characters or non-ASCII text, unterminated quotes, or malformed `#` blocks are refused.
 
 ## Frequency
 
-### `get_frequency` (read-only)
+Units are Hz. Command syntax: [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md) section 2. Query forms and `Hz`/`GHz`/bare-number setters were verified on the UTS3036B.
 
-Returns JSON: `center_hz`, `span_hz`, `start_hz`, `stop_hz`, `center_step_hz`, `center_step_auto`, `offset_hz`.
+### `get_frequency`
+
+Read-only. Returns JSON with `center_hz`, `span_hz`, `start_hz`, `stop_hz`, `center_step_hz`, `center_step_auto` and `offset_hz`. No parameters.
 
 ### `set_frequency`
 
-Frequency parameters are coupled, so choose **one group per call**; the result is re-read and anything the instrument changed is listed in `warnings`.
+Frequency parameters are coupled, so choose one group per call; the settings are re-read afterwards and anything the instrument changed is listed in `warnings` (including `center_step_auto` and, with `zero_span`, a span that is not 0).
 
-| Parameter | Description |
-|-----------|-------------|
-| `center_hz` (> 0), `span_hz` (> 0) | Center and/or span (span is set first). `center`/`span` cannot be mixed with `start`/`stop` |
-| `start_hz` (>= 0), `stop_hz` (> 0) | Start and/or stop; with both, `start_hz` must be less than `stop_hz` |
-| `full_span`, `zero_span` | Full span or zero span; cannot be combined with center/span/start/stop |
-| `center_step_hz` (> 0), `center_step_auto` | Center step; a manual step turns auto off (the two cannot be combined) |
-| `offset_hz` | Frequency offset |
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `center_hz` | number > 0 | Center frequency (may be combined with `span_hz`; span is set first) |
+| `span_hz` | number > 0 | Span (use `zero_span` for zero span) |
+| `start_hz` | number >= 0 | Start frequency (alone, or with `stop_hz`) |
+| `stop_hz` | number > 0 | Stop frequency; with `start_hz` it must be greater than `start_hz`. The edge that will not cross the other is moved first |
+| `full_span` | boolean | Full span; cannot be combined with center/span/start/stop |
+| `zero_span` | boolean | Zero span; cannot be combined with center/span/start/stop |
+| `center_step_hz` | number > 0 | Center step (turns auto step off) |
+| `center_step_auto` | boolean | Automatic center step (not with `center_step_hz`) |
+| `offset_hz` | number | Frequency offset |
+
+`center`/`span` and `start`/`stop` cannot be mixed in one call. Before applying, the instrument's error queue is cleared with `*CLS`; afterwards it is checked and any error is returned as an error result (settings may be partially applied).
 
 ## Amplitude
 
-### `get_amplitude` (read-only)
+Command syntax: [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md) section 2 (amplitude). Verified on the UTS3036B: see [verified-hardware.md](Instrument-Behavior).
 
-Returns JSON: `reference_level` (in the current `power_unit`), `power_unit` (`dBm`, `dBmV`, `dBuV`, `V`, `W`), `scale_per_div_db`, `scale_type` (`logarithmic`/`linear`), `reference_level_offset_db`, `attenuation_db`, `attenuation_auto`, `preamp`, `input_impedance_ohm`.
+### `get_amplitude`
+
+Read-only. Returns JSON with `reference_level` (in the current `power_unit`), `power_unit` (`dBm`, `dBmV`, `dBuV`, `V`, `W`), `scale_per_div_db`, `scale_type` (`logarithmic` or `linear`), `reference_level_offset_db`, `attenuation_db`, `attenuation_auto`, `preamp` and `input_impedance_ohm`. No parameters. The input impedance is read with the `:SENSe:CORRection:IMPedance:INPut:MAGNitude?` alias because `:INPut:IMPedance?` gets no reply.
 
 ### `set_amplitude`
 
-All parameters optional, at least one required.
+All parameters are optional, but at least one is required. The settings are re-read afterwards; values the instrument clamped are listed in `warnings`, and so are a `power_unit`, `scale_type`, `preamp` or `attenuation_auto` it did not take.
 
-| Parameter | Description |
-|-----------|-------------|
-| `power_unit` | `dBm`, `dBmV`, `dBuV`, `V`, `W` (applied first) |
-| `reference_level` | In the unit in effect after the call. In dBm the instrument accepts -100 to 30; the maximum also depends on attenuation and preamp |
-| `scale_per_div_db` | 0.1-20 |
-| `scale_type` | `logarithmic` or `linear` |
-| `reference_level_offset_db` | Clamped to +-327.6; included in the reference level read-back |
-| `attenuation_db` | Integer 0-51; turns automatic attenuation off |
-| `attenuation_auto` | Automatic attenuation (not with `attenuation_db`); the automatic value follows the reference level and may lag a moment |
-| `preamp` | Preamplifier on/off |
-| `input_impedance_ohm` | 50 or 75 (a correction setting, set through the `:SENSe:CORRection` alias) |
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `power_unit` | `dBm` \| `dBmV` \| `dBuV` \| `V` \| `W` | Power unit (applied first) |
+| `reference_level` | number | Reference level in the unit in effect after this call. In dBm the instrument accepts -100 to 30 and clamps the rest; the maximum also depends on attenuation and preamp |
+| `scale_per_div_db` | number 0.1-20 | Scale per division |
+| `scale_type` | `logarithmic` \| `linear` | Y scale type |
+| `reference_level_offset_db` | number | Reference level offset in dB (clamped to +-327.6); it is included in the `reference_level` readback |
+| `attenuation_db` | integer 0-51 | Manual attenuation; turns automatic attenuation off |
+| `attenuation_auto` | boolean | Automatic attenuation (not with `attenuation_db`). The automatic value follows the reference level and may lag a moment |
+| `preamp` | boolean | Preamplifier |
+| `input_impedance_ohm` | 50 \| 75 | Input impedance (set through the `:SENSe:CORRection` alias; the `:INPut:IMPedance` setter is not accepted) |
 
-Commands are sent in dependency order (unit, preamp, attenuation, impedance, scale, offset, then reference level) because the reference level is limited by the attenuation and preamp.
+Commands are sent in dependency order (unit, preamp, attenuation, impedance, scale, offset, then reference level) because the reference level is limited by the attenuation and preamp. Numbers are sent without unit suffixes. Before applying, the error queue is cleared with `*CLS`; afterwards it is checked and any error is returned as an error result (settings may be partially applied).
 
 ## Bandwidth, sweep and detector
 
-Every setter here re-reads the state and lists adjusted values in `warnings`.
+Command syntax: [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md) section 2. Verified on the UTS3036B: see [verified-hardware.md](Instrument-Behavior). All setters clamp silently, so every setter re-reads the state and lists adjusted values in `warnings` (including requested auto flags, enums and trigger source).
 
 ### `get_bandwidth` / `set_bandwidth`
 
-Returns/sets `rbw_hz`, `rbw_auto`, `vbw_hz`, `vbw_auto`, `vbw_rbw_ratio`, `filter_shape` (`gaussian` or `flattop`). A manual value turns the matching auto flag off, so `rbw_hz` together with `rbw_auto=true` is rejected (likewise for VBW). RBW/VBW snap to 1-3-10 steps and clamp to 1 Hz..3 MHz on the UTS3036B; while VBW is auto it follows RBW times the ratio.
+`get_bandwidth` (read-only) returns `rbw_hz`, `rbw_auto`, `vbw_hz`, `vbw_auto`, `vbw_rbw_ratio` and `filter_shape` (`gaussian` or `flattop`).
+
+`set_bandwidth` parameters (all optional, at least one): `rbw_hz`, `rbw_auto`, `vbw_hz`, `vbw_auto`, `vbw_rbw_ratio`, `filter_shape`. A manual value turns the matching auto flag off, so `rbw_hz` with `rbw_auto=true` (and likewise for VBW) is rejected. RBW/VBW snap to 1-3-10 steps and clamp to 1 Hz..3 MHz (UTS3036B); the VBW follows RBW times the ratio while VBW is auto. Order sent: shape, RBW, ratio, VBW.
 
 ### `get_sweep` / `set_sweep`
 
-Returns/sets `sweep_points` (integer 11-40001; this is the trace length), `sweep_time_s` (1 ms-4000 s; turns auto off), `sweep_time_auto`, `sweep_time_rule` (`normal`/`accuracy`), `sweep_type` (`sweep`/`fft`), `sweep_type_auto`, `trigger_source` (`immediate`/`video`) and `trigger_video_level_dbm` (-170..30). External trigger is rejected by the instrument and not offered. Changing the span or RBW recomputes automatic sweep time, so re-read after changing them.
+`get_sweep` (read-only) returns `sweep_time_s`, `sweep_time_auto`, `sweep_time_rule` (`normal`/`accuracy`), `sweep_type` (`sweep`/`fft`), `sweep_type_auto`, `sweep_points`, `trigger_source` (`immediate`/`video`) and `trigger_video_level_dbm`.
+
+`set_sweep` parameters (all optional, at least one): `sweep_points` (integer 11-40001; this is the trace length), `sweep_time_s` (1 ms-4000 s, turns auto off), `sweep_time_auto`, `sweep_time_rule`, `sweep_type`, `sweep_type_auto`, `trigger_source`, `trigger_video_level_dbm` (-170..30). External trigger is rejected by the instrument and not offered. Order sent: points, type, rule, auto flags, trigger level then source (setting the level selects the video trigger), and the manual sweep time last. Changing the span or RBW re-enables or recomputes automatic sweep time, so re-read after changing them.
 
 ### `get_detector` / `set_detector`
 
-Per trace 1-6 (`:SENSe:DETector:TRACe<n>`). `get_detector` takes an optional `trace`; `set_detector` takes `trace` plus a `detector` (`sample`, `positive`, `negative`, `normal`, `average`; turns auto off for that trace) or `auto`.
+Uses `:SENSe:DETector:TRACe<n>` (the plain `:DETector[:FUNCtion]` is for measurements). `get_detector` (read-only) takes an optional `trace` (1-6) and returns `{traces: [{trace, detector, auto}]}`. `set_detector` takes `trace` plus `detector` (`sample`, `positive`, `negative`, `normal`, `average`; turns auto off for that trace) or `auto`.
 
 ## Acquisition
 
-While a single sweep runs, the instrument ignores every command, so these tools stay silent for the sweep time and then poll `*OPC?`. `:INITiate:STOP/PAUSe/RESume` are rejected by the instrument and are not offered.
+Command syntax: [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md) sections 2 and 9. Verified on the UTS3036B: see [verified-hardware.md](Instrument-Behavior). Important: while a single sweep is running the instrument ignores every command (and `*OPC?` does not block), so these tools stay silent for the sweep time and then poll `*OPC?` (`src/acquisition.ts`, `waitForSweepComplete`). `:INITiate:STOP/PAUSe/RESume` are rejected by the instrument and are not offered.
 
-| Tool | What it does |
-|------|--------------|
-| `get_acquisition` (read-only) | `continuous` (true = continuous, false = single), `sweep_time_s`, `sweep_time_auto` |
-| `set_acquisition` | Set `continuous`, re-read, warn on mismatch |
-| `single_sweep` | Switch to single mode, run one sweep and wait until it completes so a trace can be read. Optional `timeout_s` (default sweep time + 10 s). **Leaves the instrument in single mode** |
-| `start_sweep` | `:INITiate:IMMediate` (default) or `:INITiate:RESTart`. In single mode it waits for completion by default (`wait`); in continuous mode the sweep is restarted, not awaited, with a warning |
-| `wait_for_sweep_complete` | Wait for a sweep started with `start_sweep(wait: false)`; nothing else can be sent meanwhile |
+### `get_acquisition` / `set_acquisition`
 
-## Not implemented yet
+`get_acquisition` (read-only) returns `continuous` (true = continuous sweep, false = single), `sweep_time_s` and `sweep_time_auto`. `set_acquisition` takes `continuous` (boolean; sends `:INITiate:CONTinuous ON|OFF`), re-reads, and reports a mismatch in `warnings`.
 
-Trace data, trace configuration, markers, measurements (channel power, OBW, ACPR, ...), the screenshot tool, limit lines and tracking generator. See the [Roadmap](Roadmap).
+### `single_sweep`
+
+Switches to single mode, runs one sweep and waits until it is complete, so the trace can be read. Optional `timeout_s` (default sweep time + 10 s; a timeout returns an error result). Leaves the instrument in single mode. Over the raw transport it stays silent for the sweep time and polls `*OPC?` (the instrument ignores input while sweeping); over VXI-11 (which queues commands) it writes `*OPC?` once and does one blocking read that returns when the sweep ends.
+
+### `start_sweep` / `wait_for_sweep_complete`
+
+`start_sweep` sends `:INITiate:IMMediate` (`method: "immediate"`, default) or `:INITiate:RESTart`. In single mode `wait` (default true) waits for completion; with `wait: false` call `wait_for_sweep_complete` next (nothing else can be sent meanwhile). In continuous mode the sweep is restarted, not awaited, and a warning says so. `timeout_s` is optional on all three tools.
+
+## Trace
+
+Command syntax: [programming-guide.md](https://github.com/Reid-n0rc/uni-t-uts-mcp/blob/main/docs/programming-guide.md) section 3 (ambiguities 8 and 9). Trace *data* is not read by these tools. Behavior verified on the UTS3036B: see [verified-hardware.md](Instrument-Behavior). Traces are numbered 1-6 on the UTS3036B; the tools use the per-trace forms `:TRACe<n>:...`.
+
+### `get_trace`
+
+Read-only. Optional `trace` (1-6; all six when omitted). Returns `selected_trace`, the global `average_count` and `average_type` (`voltage`, `power`, `log`), and `traces: [{trace, type, update, display}]` where `type` is `write`, `average`, `max_hold` or `min_hold`, `update` is true for a live trace and false for view/hold (frozen), and `display` is whether the trace is shown. Trace math cannot be read: `:CALCulate:MATH?` is not supported and stalls the instrument, so it is never queried.
+
+### `set_trace`
+
+All parameters optional, at least one: `selected_trace` (1-6, `:TRACe:SELect`); `trace` (1-6) with `type`, `update` and/or `display` for that trace (`type`, `update` and `display` require `trace`); `average_count` (integer 1-999, global) and `average_type` (`voltage`, `power`, `log`, global). Sent in this order: select, type, update, display, average type, average count. Everything is re-read; a value the instrument did not take is a `warnings` entry. The average count is validated to 1-999 before sending because the instrument accepts 0 (becomes 1) and 1000 (kept as 1000, not clamped). Changing a trace type, the update state or the average count restarts that trace's hold/average (see `restart_trace`).
+
+### `restart_trace`
+
+Restarts max hold, min hold or averaging. The instrument has no clear-trace command; this tool re-sends `:TRACe<n>:TYPE <current type>`, which was verified to clear and restart the accumulation. `:INITiate:RESTart` and `:INITiate:IMMediate` (`start_sweep`) do **not** restart a hold. Optional `trace` (1-6); without it every trace that is not in `write` type is restarted (and the result says when there was nothing to restart). Returns `restarted: [{trace, type}]` and `warnings`.
+
+### `set_trace_math`
+
+Sends `:CALCulate:MATH TRACE<n>,<op>,TRACE<a>,TRACE<b>,<offset>`. `trace` (1-6), `operation` (`off`, `power_difference`, `power_sum`, `log_difference`, `log_offset`), `operand_a` and `operand_b` (1-6; required unless `off`), `offset_db` (-100..100, only for the two log operations, default 0). The setting cannot be read back (no query), so the result carries `trace_state` (the trace's type/update/display) and a warning; verify through the trace data. Enabling math switches the trace on (update and display true) and `off` does not switch it off again, so restore that with `set_trace`.
+
+## Error handling (all tools)
+
+Tools never throw; failures are `isError` results. A malformed or empty reply names the command and quotes the reply; a timeout names the command; setters report instrument errors with their code and the commands sent, and say when settings may be partially applied (also when the readback after a successful send fails). `single_sweep` failures say when the instrument may have been left in single sweep mode. A dropped connection is reported as `Connection to the spectrum analyzer was lost (<reason>) while sending|querying <command>` and the next call says to use `connect` to reconnect; the command in flight when a setter fails is named as possibly applied. See AGENTS.md "Error handling standard".
+
+## Concurrency (all tools)
+
+An MCP client may send several tool calls at once. The analyzer has one command stream, one global error queue, and ignores every command while a single sweep runs, so interleaved calls would corrupt each other (one call's `*CLS` clearing another's errors, a getter reading half-applied settings, queries lost during a sweep). The server therefore **runs tool calls one at a time per instrument, in the order they arrive (first in, first out)**: every tool is registered through `defineTool` (`src/tools/util.ts`), which runs the whole handler, from the first command to the last readback, as one exclusive session on the connection (`runExclusive` in `src/connection.ts`, `src/sessionLock.ts`). Parallel calls are safe and each one gets its own result and its own errors. This works the same on every transport.
+
+- **A long operation blocks the others.** While `single_sweep` (or `start_sweep` / `wait_for_sweep_complete`) holds the instrument for the sweep time, other calls wait their turn.
+- **Instrument busy.** A call that waits longer than the limit fails with `Instrument busy: waited <n> s for another tool call (<tool>) to finish and gave up...`; nothing was sent. Retry later or raise the limit. The limit is the `UTS_BUSY_TIMEOUT_S` environment variable, in seconds (default 120; an invalid value uses the default).
+- **Released on every path.** A session ends when its tool returns, fails, times out, or the connection is closed or lost; closing or losing the connection also fails every waiting call (`Connection closed` or `Connection to the spectrum analyzer was lost (...)`). `disconnect` does not wait for a running call.
+- **Invalid input is refused first.** Argument errors that need no instrument (schema errors and the tools' pure validation) are returned before waiting for the lock.
+- **Limit.** A sweep started with `start_sweep` `wait=false` releases the lock when that call returns, so another call can run while the instrument is still sweeping (and be lost); use `single_sweep` or `start_sweep` with `wait=true` unless you call `wait_for_sweep_complete` next.
+
+## Environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `UTS_IP` | Analyzer hostname or IP; enables auto-connect and is the default for `connect` |
+| `UTS_PORT` | TCP port of the raw transport, default `5025` |
+| `UTS_TRANSPORT` | `raw` (default), `vxi11` or `auto` (VXI-11 if the instrument registers it with the portmapper, else raw); default for the `connect` tool's `transport` parameter |
+| `UTS_VXI11_DEVICE` | VXI-11 logical device name, default `inst0` |
+| `UTS_BUSY_TIMEOUT_S` | How long a tool call waits for another one to finish before failing with `Instrument busy`, in seconds (default `120`); see Concurrency |

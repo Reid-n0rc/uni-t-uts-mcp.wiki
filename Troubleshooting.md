@@ -14,6 +14,12 @@ No connection is open. Either set `UTS_IP` in the MCP client's configuration (th
 - The host must be a hostname or IP address (letters, digits, `.`, `-`, `_`, `:`); anything else is rejected before connecting.
 - `UTS_PORT` must be an integer 1-65535.
 
+**A call fails with "Instrument busy"**
+Another tool call (named in the message) held the instrument longer than `UTS_BUSY_TIMEOUT_S` seconds (default 120), typically a `single_sweep` with a long sweep time. Nothing was sent by the call that failed. Retry later, shorten the sweep time, or raise `UTS_BUSY_TIMEOUT_S`. Parallel tool calls are otherwise safe: they run one at a time in arrival order.
+
+**VXI-11 does not connect (`UTS_TRANSPORT=vxi11`)**
+VXI-11 needs outbound TCP to port 111 (the portmapper) and to the port the portmapper reports, which changes when the analyzer restarts. Check the firewall, or use `UTS_TRANSPORT=auto`, which falls back to raw SCPI and logs the reason to the server's stderr. `UTS_VXI11_DEVICE` must be 1 to 64 characters from letters, digits and `. _ , -`.
+
 **"Connected but failed to initialize"**
 The TCP connection opened but the analyzer did not answer `*IDN?` in time. Check that the port really is the SCPI port and that nothing else is holding the instrument.
 
@@ -60,10 +66,10 @@ Errors are returned with their code, text and the commands that were sent, and s
 ## Not available yet
 
 - **Screenshots:** the analyzer stops sending screenshot data after 144,800 bytes over LAN ([issue #42](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/42)).
-- **Trace data, markers, measurements:** not implemented yet; see the [Roadmap](Roadmap).
-- **Parallel tool calls:** call tools one at a time for now ([issue #66](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/66)).
-- **Windows and Linux:** supported in principle (pure Node), being validated in CI ([issue #62](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/62)).
+- **Trace data, markers, measurements:** not implemented yet (the trace tools configure traces but do not read their data); see the [Roadmap](Roadmap).
+- **npm registry install:** not published yet; install from the release tarball, the git tag or Docker (see [Getting Started](Getting-Started)).
+- **VXI-11 on the real analyzer:** not verified yet ([issue #75](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/75)); the default stays raw SCPI.
 
 ## Still stuck?
 
-Open an issue and include the analyzer model and firmware, how you ran the server (from source, Node version, OS), the tool call and the exact error text. Please do not post serial numbers or private network details. For security problems use private vulnerability reporting instead (see [Safety and Security](Safety-and-Security)).
+Open an issue and include the analyzer model and firmware, how you ran the server (release tarball, git tag, Docker or a clone; Node version; OS; `UTS_TRANSPORT`), the tool call and the exact error text. Please do not post serial numbers or private network details. For security problems use private vulnerability reporting instead (see [Safety and Security](Safety-and-Security)).

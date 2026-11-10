@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition and trace configuration tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. What is still to come is mostly trace data fetch, markers, measurements, and the screenshot tool.
 
-## Open issues (23)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#15](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/15) T6: Trace data fetch with frequency axis _(tool, needs-hardware, plan-approved)_
@@ -23,14 +23,13 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#42](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/42) Investigate screenshot transfer truncated at 144,800 bytes over LAN _(tool, needs-hardware, plan-approved)_
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
-- [#75](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/75) VXI-11 V5: Hardware verification, default transport decision and docs _(foundation, needs-hardware, plan-approved)_
 - [#85](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/85) Auto-discovery: discover\_instruments tool and connect host=auto \(no IP needed\) _(docs, plan-approved)_
 - [#87](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/87) Claude Code plugin and marketplace entry _(docs, plan-approved)_
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
 - [#108](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/108) npm-publish.yml: support trusted publishing \(no token\) via NPM\_TRUSTED\_PUBLISHING variable _(foundation, plan-approved)_
 - [#111](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/111) Site: social preview image \(Open Graph and Twitter card\) and meta tags _(docs, plan-approved)_
 
-## Completed issues (42)
+## Completed issues (43)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -63,6 +62,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#72](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/72) VXI-11 V2: Dependency-free ONC RPC/XDR client and portmapper, with fake RPC server _(foundation, plan-approved)_
 - [#73](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/73) VXI-11 V3: VXI-11 core channel client and fake VXI-11 instrument _(foundation, plan-approved)_
 - [#74](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/74) VXI-11 V4: Wire VXI-11 as a selectable transport; blocking \*OPC? sweep sync _(foundation, needs-hardware, plan-approved)_
+- [#75](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/75) VXI-11 V5: Hardware verification, default transport decision and docs _(foundation, needs-hardware, plan-approved)_
 - [#80](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/80) Replace the old single-sweep jargon with plain wording \(site, docs, wiki\) _(docs, plan-approved)_
 - [#82](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/82) Site: reframe the "field notes" section around what the server does for you _(docs, plan-approved)_
 - [#83](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/83) Install: make every instruction truthful today, plus a config printer _(docs, plan-approved)_

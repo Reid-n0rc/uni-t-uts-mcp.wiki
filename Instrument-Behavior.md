@@ -20,7 +20,7 @@ These behaviors are not documented in UNI-T's manuals, and several of them shape
 | **Late stale error** | The `-113` from an unsupported query appears in the error queue about 4 s later, even after `*CLS` | `applyCommands` ignores `-113` for 10 s after a query timeout |
 | **Bursts of lines** | Several lines written in the same millisecond can make the instrument queue spurious `-113` errors although the settings are applied | Every command is followed by `*OPC?` and the server waits for the reply before writing again |
 | **One reply per burst of queries** | Two queries written back-to-back, or joined with `;`, get one reply | One query at a time; `scpi_query` accepts exactly one |
-| **Deaf during a single sweep** | While a single sweep runs, every line is dropped (not queued). `*OPC?` does **not** block until the sweep ends | `single_sweep`/`start_sweep` start the sweep, stay silent for the sweep time, then poll `*OPC?` |
+| **Commands are ignored during a single sweep (raw socket)** | While a single sweep runs, the analyzer silently drops every line it receives (no reply, no error, nothing queued). `*OPC?` does **not** block until the sweep ends | `single_sweep`/`start_sweep` start the sweep, stay silent for the sweep time, then poll `*OPC?` |
 | **Long manual sweep times** | Even in continuous mode most commands are dropped | Set the sweep time back to auto (`set_sweep` with `sweep_time_auto: true`) before using other tools |
 | **Global error queue** | `:SYSTem:ERRor?` also holds stale errors from earlier operations; `*CLS` clears it | Setters run `*CLS` first so only their own errors are reported |
 

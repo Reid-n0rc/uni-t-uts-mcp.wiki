@@ -48,7 +48,7 @@ SCPI syntax comes from the UNI-T programming manuals (links in `docs/references.
 Hardware checks are manual and recorded in `docs/verified-hardware.md` (model, firmware, what was observed). Rules of the road:
 
 - Write down every setting before you change it and **restore it afterwards**; finish with a clean `:SYSTem:ERRor?`.
-- Respect the instrument's quirks: one query at a time; an unsupported query stalls it for about 2 s and queues a late `-113`; the instrument is deaf during a single sweep (see [Instrument Behavior](Instrument-Behavior)).
+- Respect the instrument's quirks: one query at a time; an unsupported query stalls it for about 2 s and queues a late `-113`; the instrument ignores commands during a single sweep (see [Instrument Behavior](Instrument-Behavior)).
 - Never send resets, network-setting changes, lock commands or file writes while probing.
 - Probe scripts live in `scripts/` and read the host from `UTS_IP`; they redact serial numbers from their output.
 - If you have a different model or firmware, please say which in your PR.

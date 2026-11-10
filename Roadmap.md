@@ -35,7 +35,7 @@ Cross-cutting work: cross-platform support (#62), concurrency safety for paralle
 - [#35](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/35) CI/CD: hardware-free automated pipeline, validated against hardware _(needs-hardware)_
 - [#42](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/42) Investigate screenshot transfer truncated at 144,800 bytes over LAN _(needs-hardware)_
 - [#62](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/62) Cross-platform support: CI on Linux, macOS and Windows, fixtures, scripts, docs
-- [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport (blocking *OPC? sweep sync, no deaf period) _(needs-hardware, proposal)_
+- [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport (blocking *OPC? sweep sync, commands are not dropped during a sweep) _(needs-hardware, proposal)_
 - [#66](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/66) Concurrency safety: atomic tool operations under parallel tool calls
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once (connection registry) _(proposal)_
 

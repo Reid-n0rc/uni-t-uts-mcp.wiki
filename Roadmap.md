@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (15)
+## Open issues (14)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#19](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/19) T9b: Measurement tools - ACPR, TOI, C/N, harmonics _(tool, needs-hardware, plan-approved)_
@@ -19,10 +19,9 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#87](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/87) Claude Code plugin and marketplace entry _(docs, plan-approved)_
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
-- [#127](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/127) VXI-11: first write of a new process right after a previous VXI-11 session sometimes times out \(5.5 s\) and drops the lin… _(plan-approved)_
 - [#128](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/128) VXI-11 SRQ: implement the interrupt channel and find what makes the analyzer raise it _(plan-approved)_
 
-## Completed issues (56)
+## Completed issues (57)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -80,3 +79,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#116](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/116) Actions hardening: pin all actions to commit SHAs and require it \(allowlist already applied\) _(foundation, plan-approved, security)_
 - [#118](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/118) Site soundtrack: default tempo 136 BPM \(maintainer pick: highest\) _(docs, plan-approved)_
 - [#124](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/124) CI: test coverage reporting with Codecov _(plan-approved)_
+- [#127](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/127) VXI-11: first write of a new process right after a previous VXI-11 session sometimes times out \(5.5 s\) and drops the lin… _(plan-approved)_

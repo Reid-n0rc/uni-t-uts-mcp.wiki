@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition and trace configuration tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. What is still to come is mostly trace data fetch, markers, measurements, and the screenshot tool.
 
-## Open issues (23)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#15](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/15) T6: Trace data fetch with frequency axis _(tool, needs-hardware, plan-approved)_
@@ -26,11 +26,10 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#85](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/85) Auto-discovery: discover\_instruments tool and connect host=auto \(no IP needed\) _(docs, plan-approved)_
 - [#87](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/87) Claude Code plugin and marketplace entry _(docs, plan-approved)_
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
-- [#114](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/114) Release v0.2.0: version bump, changelog, docs pins, tag, publish and verify _(docs, plan-approved)_
 - [#116](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/116) Actions hardening: pin all actions to commit SHAs and require it \(allowlist already applied\) _(foundation, plan-approved, security)_
 - [#118](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/118) Site soundtrack: default tempo 136 BPM \(maintainer pick: highest\) _(docs, plan-approved)_
 
-## Completed issues (45)
+## Completed issues (46)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -77,3 +76,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#106](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/106) Site hero: anchor the marker.exe readout to the trace peak instead of a lone corner window _(docs, plan-approved)_
 - [#108](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/108) npm-publish.yml: support trusted publishing \(no token\) via NPM\_TRUSTED\_PUBLISHING variable _(foundation, plan-approved)_
 - [#111](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/111) Site: social preview image \(Open Graph and Twitter card\) and meta tags _(docs, plan-approved)_
+- [#114](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/114) Release v0.2.0: version bump, changelog, docs pins, tag, publish and verify _(docs, plan-approved)_

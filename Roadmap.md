@@ -2,16 +2,15 @@
 
 The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1), a checklist of the work that is left. The lists below are generated from the issue tracker whenever the wiki is rebuilt, so they track the project without anyone editing this page.
 
-What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition and trace configuration tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. What is still to come is mostly trace data fetch, markers, measurements, and the screenshot tool.
+What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition and trace configuration tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly markers and measurements.
 
-## Open issues (20)
+## Open issues (18)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#16](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/16) T7: Marker tools \(set, query, peak search\) _(tool, needs-hardware, plan-approved)_
 - [#17](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/17) T8: Marker function tools \(delta, noise, N-dB, counter\) _(tool, needs-hardware, plan-approved)_
 - [#18](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/18) T9a: Measurement tools - channel power and OBW _(tool, needs-hardware, plan-approved)_
 - [#19](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/19) T9b: Measurement tools - ACPR, TOI, C/N, harmonics _(tool, needs-hardware, plan-approved)_
-- [#20](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/20) T10: Screenshot tool _(tool, needs-hardware, plan-approved)_
 - [#21](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/21) T11 \(optional\): Limit line tools _(tool, needs-hardware, optional, plan-approved)_
 - [#22](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/22) T12 \(optional\): Tracking generator tools _(tool, needs-hardware, optional, plan-approved)_
 - [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
@@ -19,7 +18,6 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
 - [#26](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/26) D4: Verify npm and Docker publish workflows \(dry run\) _(docs, plan-approved)_
 - [#35](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/35) CI/CD: hardware-free automated pipeline, validated against hardware _(foundation, needs-hardware, plan-approved)_
-- [#42](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/42) Investigate screenshot transfer truncated at 144,800 bytes over LAN _(tool, needs-hardware, plan-approved)_
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#85](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/85) Auto-discovery: discover\_instruments tool and connect host=auto \(no IP needed\) _(docs, plan-approved)_
@@ -27,7 +25,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
 - [#116](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/116) Actions hardening: pin all actions to commit SHAs and require it \(allowlist already applied\) _(foundation, plan-approved, security)_
 
-## Completed issues (48)
+## Completed issues (50)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -43,10 +41,12 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#13](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/13) T4: Acquisition tools \(single/continuous sweep and completion sync\) _(tool, needs-hardware, plan-approved)_
 - [#14](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/14) T5: Trace configuration tools _(tool, needs-hardware, plan-approved)_
 - [#15](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/15) T6: Trace data fetch with frequency axis _(tool, needs-hardware, plan-approved)_
+- [#20](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/20) T10: Screenshot tool _(tool, needs-hardware, plan-approved)_
 - [#31](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/31) Harden command denylist: embedded terminators, \*SAV, string/block parsing _(foundation, plan-approved, security)_
 - [#33](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/33) CI: move workflows off Node 20 \(actions, runtime, Dockerfile\) _(foundation, plan-approved)_
 - [#34](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/34) SECURITY.md and private vulnerability reporting _(docs, plan-approved, security)_
 - [#41](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/41) Block parser and connection: handle CRLF after blocks and replies _(foundation, plan-approved)_
+- [#42](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/42) Investigate screenshot transfer truncated at 144,800 bytes over LAN _(tool, needs-hardware, plan-approved)_
 - [#45](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/45) Connection: pace commands with \*OPC? and hold off after unsupported-query stalls _(foundation, needs-hardware, plan-approved)_
 - [#47](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/47) Ignore stale -113 errors posted after an unsupported query _(foundation, needs-hardware, plan-approved)_
 - [#50](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/50) Disable CodeRabbit on this repo _(foundation, plan-approved)_

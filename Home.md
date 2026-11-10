@@ -2,7 +2,7 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that lets an AI assistant control a **UNI-T UTS series spectrum analyzer** (UTS1000B/T, UTS3000B) over your local network. It talks SCPI over VXI-11 when the analyzer offers it, or over a raw TCP socket (port 5025), so there are no VISA drivers to install.
 
-> **Status:** release **v0.2.0** is out. It has 34 tools in 9 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. Markers and measurements are not implemented yet (see the [Roadmap](Roadmap)). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
+> **Status:** release **v0.2.0** is out. It has 39 tools in 10 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. Markers and measurements are not implemented yet (see the [Roadmap](Roadmap)). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
 
 ## What you can do today
 
@@ -16,6 +16,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that l
 | Acquisition | `get_acquisition`, `set_acquisition`, `single_sweep`, `start_sweep`, `wait_for_sweep_complete` |
 | Trace | `get_trace`, `set_trace`, `restart_trace`, `set_trace_math`, `get_trace_data` |
 | Markers | `get_marker`, `set_marker`, `marker_search`, `marker_to_instrument`, `markers_all_off`, `get_peak_criteria`, `set_peak_criteria` |
+| Measurements | `get_measurement`, `configure_measurement`, `read_measurement`, `exit_measurement`, `measure` |
 | Screenshot | `screenshot` |
 
 Example requests to your assistant once the server is connected:

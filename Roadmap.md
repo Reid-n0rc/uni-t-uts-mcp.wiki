@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition and trace configuration tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. What is still to come is mostly trace data fetch, markers, measurements, the screenshot tool and the npm registry package.
 
-## Open issues (23)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) [Epic] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#15](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/15) T6: Trace data fetch with frequency axis _(tool, needs-hardware, plan-approved)_
@@ -25,12 +25,11 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once (connection registry) _(foundation, proposal)_
 - [#75](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/75) VXI-11 V5: Hardware verification, default transport decision and docs _(foundation, needs-hardware, plan-approved)_
 - [#85](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/85) Auto-discovery: discover_instruments tool and connect host=auto (no IP needed) _(docs, plan-approved)_
-- [#86](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/86) Claude Desktop one-click install: MCP bundle (.mcpb) _(docs, plan-approved)_
 - [#87](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/87) Claude Code plugin and marketplace entry _(docs, plan-approved)_
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links (README, site, wiki) _(docs, plan-approved)_
 - [#103](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/103) Security: sanitize untrusted issue text in the wiki sync (markdown injection and sync DoS) _(docs, plan-approved, security)_
 
-## Completed issues (38)
+## Completed issues (39)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware (terminators, status, error queue) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -67,6 +66,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#82](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/82) Site: reframe the "field notes" section around what the server does for you _(docs, plan-approved)_
 - [#83](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/83) Install: make every instruction truthful today, plus a config printer _(docs, plan-approved)_
 - [#84](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/84) Release 0.1.0 prep: dry run, checklist, npm/Docker (publish gated on maintainer go-ahead) _(docs, plan-approved)_
+- [#86](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/86) Claude Desktop one-click install: MCP bundle (.mcpb) _(docs, plan-approved)_
 - [#91](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/91) Site: synthwave soundtrack that autoplays (first gesture if blocked), generated in the browser _(docs, plan-approved)_
 - [#92](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/92) Release v0.1.0: version bump, changelog, tag, publish and verify _(docs, plan-approved)_
 - [#99](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/99) Site soundtrack: higher BPM (about 124), more driving groove, ?bpm= tuning override _(docs, plan-approved)_

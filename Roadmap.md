@@ -4,20 +4,18 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (10)
+## Open issues (8)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
-- [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
 - [#24](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/24) D2: Manual testing guide _(docs, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
-- [#26](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/26) D4: Verify npm and Docker publish workflows \(dry run\) _(docs, plan-approved)_
 - [#35](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/35) CI/CD: hardware-free automated pipeline, validated against hardware _(foundation, needs-hardware, plan-approved)_
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#147](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/147) Simulator conformance suite and documented hardware validation _(foundation, needs-hardware, plan-approved)_
 - [#150](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/150) Fake UTS measurement modes and stdio end-to-end entries for the measurement tools _(foundation, plan-approved)_
 
-## Completed issues (73)
+## Completed issues (75)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -40,6 +38,8 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#20](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/20) T10: Screenshot tool _(tool, needs-hardware, plan-approved)_
 - [#21](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/21) T11 \(optional\): Limit line tools _(tool, needs-hardware, optional, plan-approved)_
 - [#22](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/22) T12 \(optional\): Tracking generator tools _(tool, needs-hardware, optional, plan-approved)_
+- [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
+- [#26](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/26) D4: Verify npm and Docker publish workflows \(dry run\) _(docs, plan-approved)_
 - [#31](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/31) Harden command denylist: embedded terminators, \*SAV, string/block parsing _(foundation, plan-approved, security)_
 - [#33](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/33) CI: move workflows off Node 20 \(actions, runtime, Dockerfile\) _(foundation, plan-approved)_
 - [#34](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/34) SECURITY.md and private vulnerability reporting _(docs, plan-approved, security)_

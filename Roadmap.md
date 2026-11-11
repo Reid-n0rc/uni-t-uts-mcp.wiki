@@ -12,17 +12,17 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#173](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/173) Research: analog demodulation support _(documentation, plan-approved)_
 - [#174](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/174) Research: EMI function support _(documentation, plan-approved)_
 - [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, plan-approved)_
-- [#177](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/177) EMI-2: Module model in the fake analyzer and module tools \(get/select\_instrument\_module\) _(tool, proposal)_
-- [#178](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/178) EMI-3: Module guard for the existing SA tools _(proposal)_
-- [#179](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/179) EMI-4: get\_emi\_settings \(read-only EMI snapshot\) _(tool, proposal)_
-- [#180](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/180) EMI-5: set\_emi\_scan\_table _(tool, proposal)_
-- [#181](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/181) EMI-6: set\_emi\_measurement \(standard, sequence, detectors, dwell, averaging, search\) _(tool, proposal)_
-- [#182](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/182) EMI-7: EMI limit lines \(get/set\_emi\_limit\_line\) _(tool, proposal)_
-- [#183](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/183) EMI-8: EMI correction factors \(get/set\_emi\_correction\) _(tool, proposal)_
-- [#184](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/184) EMI-9: EMI markers and peak search _(tool, proposal)_
-- [#185](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/185) EMI-10: EMI signal list actions _(tool, proposal)_
-- [#186](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/186) EMI-11: emi\_run / emi\_stop \(sweep sequence control\) _(tool, needs-hardware, proposal)_
-- [#187](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/187) EMI-12: EMI hardware verification pass _(needs-hardware, proposal)_
+- [#177](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/177) EMI-2: Module model in the fake analyzer and module tools \(get/select\_instrument\_module\) _(tool, plan-approved)_
+- [#178](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/178) EMI-3: Module guard for the existing SA tools _(plan-approved)_
+- [#179](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/179) EMI-4: get\_emi\_settings \(read-only EMI snapshot\) _(tool, plan-approved)_
+- [#180](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/180) EMI-5: set\_emi\_scan\_table _(tool, plan-approved)_
+- [#181](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/181) EMI-6: set\_emi\_measurement \(standard, sequence, detectors, dwell, averaging, search\) _(tool, plan-approved)_
+- [#182](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/182) EMI-7: EMI limit lines \(get/set\_emi\_limit\_line\) _(tool, plan-approved)_
+- [#183](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/183) EMI-8: EMI correction factors \(get/set\_emi\_correction\) _(tool, plan-approved)_
+- [#184](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/184) EMI-9: EMI markers and peak search _(tool, plan-approved)_
+- [#185](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/185) EMI-10: EMI signal list actions _(tool, plan-approved)_
+- [#186](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/186) EMI-11: emi\_run / emi\_stop \(sweep sequence control\) _(tool, needs-hardware, plan-approved)_
+- [#187](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/187) EMI-12: EMI hardware verification pass _(needs-hardware, plan-approved)_
 
 ## Completed issues (86)
 

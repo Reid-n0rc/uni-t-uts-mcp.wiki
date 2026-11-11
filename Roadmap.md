@@ -11,7 +11,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#172](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/172) Automate front-panel lock detection and local-return so tests need no human _(plan-approved)_
 - [#173](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/173) Research: analog demodulation support _(documentation, plan-approved)_
 - [#174](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/174) Research: EMI function support _(documentation, plan-approved)_
-- [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, proposal)_
+- [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, plan-approved)_
 - [#177](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/177) EMI-2: Module model in the fake analyzer and module tools \(get/select\_instrument\_module\) _(tool, proposal)_
 - [#178](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/178) EMI-3: Module guard for the existing SA tools _(proposal)_
 - [#179](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/179) EMI-4: get\_emi\_settings \(read-only EMI snapshot\) _(tool, proposal)_

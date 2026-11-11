@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (11)
+## Open issues (10)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
@@ -16,9 +16,8 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#147](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/147) Simulator conformance suite and documented hardware validation _(foundation, needs-hardware, plan-approved)_
 - [#150](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/150) Fake UTS measurement modes and stdio end-to-end entries for the measurement tools _(foundation, plan-approved)_
-- [#155](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/155) Using the analyzer puts it in remote mode and locks the front panel until Esc is pressed; fix the end-of-run rule and te…
 
-## Completed issues (71)
+## Completed issues (72)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -91,3 +90,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#146](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/146) Stateful instrument simulator and stdio end-to-end tests for every tool _(foundation, plan-approved)_
 - [#148](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/148) Required status checks on the protect-main ruleset \(maintainer action\) _(foundation, plan-approved)_
 - [#152](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/152) Document the front-panel lock behaviour of the UTS3036B
+- [#155](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/155) Using the analyzer puts it in remote mode and locks the front panel until Esc is pressed; fix the end-of-run rule and te…

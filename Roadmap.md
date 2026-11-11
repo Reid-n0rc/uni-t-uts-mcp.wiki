@@ -4,17 +4,16 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (7)
+## Open issues (6)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
 - [#35](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/35) CI/CD: hardware-free automated pipeline, validated against hardware _(foundation, needs-hardware, plan-approved)_
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, plan-approved)_
-- [#147](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/147) Simulator conformance suite and documented hardware validation _(foundation, needs-hardware, plan-approved)_
 - [#161](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/161) measure does not restore the tracking generator; generator unavailable in measurement modes _(plan-approved)_
 
-## Completed issues (77)
+## Completed issues (78)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -88,6 +87,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#143](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/143) Wiki and site still say limit lines and the tracking generator are not implemented
 - [#145](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/145) CI: dependency audit, npm updates and flaky-test policy _(foundation, plan-approved)_
 - [#146](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/146) Stateful instrument simulator and stdio end-to-end tests for every tool _(foundation, plan-approved)_
+- [#147](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/147) Simulator conformance suite and documented hardware validation _(foundation, needs-hardware, plan-approved)_
 - [#148](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/148) Required status checks on the protect-main ruleset \(maintainer action\) _(foundation, plan-approved)_
 - [#150](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/150) Fake UTS measurement modes and stdio end-to-end entries for the measurement tools _(foundation, plan-approved)_
 - [#152](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/152) Document the front-panel lock behaviour of the UTS3036B

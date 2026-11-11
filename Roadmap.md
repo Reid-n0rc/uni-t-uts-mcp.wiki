@@ -4,13 +4,19 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (5)
+## Open issues (11)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
 - [#172](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/172) Automate front-panel lock detection and local-return so tests need no human _(plan-approved)_
-- [#173](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/173) Research: analog demodulation support _(documentation)_
-- [#174](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/174) Research: EMI function support _(documentation, proposal)_
+- [#173](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/173) Research: analog demodulation support _(documentation, plan-approved)_
+- [#174](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/174) Research: EMI function support _(documentation, plan-approved)_
+- [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, proposal)_
+- [#177](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/177) EMI-2: Module model in the fake analyzer and module tools \(get/select\_instrument\_module\) _(tool, proposal)_
+- [#178](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/178) EMI-3: Module guard for the existing SA tools _(proposal)_
+- [#179](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/179) EMI-4: get\_emi\_settings \(read-only EMI snapshot\) _(tool, proposal)_
+- [#180](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/180) EMI-5: set\_emi\_scan\_table _(tool, proposal)_
+- [#181](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/181) EMI-6: set\_emi\_measurement \(standard, sequence, detectors, dwell, averaging, search\) _(tool, proposal)_
 
 ## Completed issues (86)
 

@@ -16,7 +16,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#147](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/147) Simulator conformance suite and documented hardware validation _(foundation, needs-hardware, plan-approved)_
 - [#150](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/150) Fake UTS measurement modes and stdio end-to-end entries for the measurement tools _(foundation, plan-approved)_
-- [#155](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/155) The :KEY: queries put the UTS3036B into remote mode and lock the front panel; fix the end-of-run rule and guard the gene…
+- [#155](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/155) Using the analyzer puts it in remote mode and locks the front panel until Esc is pressed; fix the end-of-run rule and te…
 
 ## Completed issues (71)
 

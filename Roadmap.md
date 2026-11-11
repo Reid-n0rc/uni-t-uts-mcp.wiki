@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (6)
+## Open issues (9)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -12,6 +12,9 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, plan-approved)_
 - [#161](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/161) measure does not restore the tracking generator; generator unavailable in measurement modes _(plan-approved)_
+- [#163](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/163) Multi-instrument 1/4: InstrumentRegistry and UTS\_INSTRUMENTS _(foundation, plan-approved)_
+- [#164](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/164) Multi-instrument 2/4: connect/disconnect/identify take name, list\_instruments tool _(foundation, plan-approved)_
+- [#165](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/165) Multi-instrument 3/4: optional instrument argument on every tool _(foundation, plan-approved)_
 
 ## Completed issues (78)
 

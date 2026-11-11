@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (9)
+## Open issues (10)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -15,6 +15,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#163](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/163) Multi-instrument 1/4: InstrumentRegistry and UTS\_INSTRUMENTS _(foundation, plan-approved)_
 - [#164](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/164) Multi-instrument 2/4: connect/disconnect/identify take name, list\_instruments tool _(foundation, plan-approved)_
 - [#165](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/165) Multi-instrument 3/4: optional instrument argument on every tool _(foundation, plan-approved)_
+- [#166](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/166) Multi-instrument 4/4: two-fake concurrency tests, auto-discovery interplay, docs _(foundation, plan-approved)_
 
 ## Completed issues (78)
 

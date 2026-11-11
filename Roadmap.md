@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (9)
+## Open issues (10)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
@@ -15,6 +15,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#64](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/64) Proposal: VXI-11 transport \(blocking \*OPC? sweep sync, commands are not dropped during a sweep\) _(foundation, needs-hardware, plan-approved, proposal)_
 - [#67](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/67) Proposal: support multiple instruments at once \(connection registry\) _(foundation, proposal)_
 - [#87](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/87) Claude Code plugin and marketplace entry _(docs, plan-approved)_
+- [#143](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/143) Wiki and site still say limit lines and the tracking generator are not implemented
 
 ## Completed issues (65)
 

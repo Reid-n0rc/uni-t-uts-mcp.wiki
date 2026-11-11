@@ -4,10 +4,9 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (13)
+## Open issues (12)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
-- [#21](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/21) T11 \(optional\): Limit line tools _(tool, needs-hardware, optional, plan-approved)_
 - [#22](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/22) T12 \(optional\): Tracking generator tools _(tool, needs-hardware, optional, plan-approved)_
 - [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
 - [#24](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/24) D2: Manual testing guide _(docs, plan-approved)_
@@ -20,7 +19,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#88](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/88) Add-to-client section: per-client configs and one-click links \(README, site, wiki\) _(docs, plan-approved)_
 - [#133](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/133) measure: span left at 8 MHz once after harmonics then TOI although restore reported success _(plan-approved)_
 
-## Completed issues (60)
+## Completed issues (61)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -41,6 +40,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#18](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/18) T9a: Measurement tools - channel power and OBW _(tool, needs-hardware, plan-approved)_
 - [#19](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/19) T9b: Measurement tools - ACPR, TOI, C/N, harmonics _(tool, needs-hardware, plan-approved)_
 - [#20](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/20) T10: Screenshot tool _(tool, needs-hardware, plan-approved)_
+- [#21](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/21) T11 \(optional\): Limit line tools _(tool, needs-hardware, optional, plan-approved)_
 - [#31](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/31) Harden command denylist: embedded terminators, \*SAV, string/block parsing _(foundation, plan-approved, security)_
 - [#33](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/33) CI: move workflows off Node 20 \(actions, runtime, Dockerfile\) _(foundation, plan-approved)_
 - [#34](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/34) SECURITY.md and private vulnerability reporting _(docs, plan-approved, security)_

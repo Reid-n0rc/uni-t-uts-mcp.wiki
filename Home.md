@@ -2,7 +2,7 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that lets an AI assistant control a **UNI-T UTS series spectrum analyzer** (UTS1000B/T, UTS3000B) over your local network. It talks SCPI over VXI-11 when the analyzer offers it, or over a raw TCP socket (port 5025), so there are no VISA drivers to install.
 
-> **Status:** release **v0.5.0** is out. It has 66 tools in 15 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. See the [Roadmap](Roadmap). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
+> **Status:** release **v0.5.0** is out. It has 67 tools in 15 groups, verified on a **UNI-T UTS3036B, firmware V1.04.0040**, over LAN. See the [Roadmap](Roadmap). You can install it from the npm registry (`npx -y uni-t-uts-mcp`), the release tarball, the git tag or a Docker image (see [Getting Started](Getting-Started)).
 
 ## What you can do today
 
@@ -19,7 +19,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that l
 | Limit lines | `get_limit_line`, `set_limit_line`, `delete_limit_line` |
 | Tracking generator | `get_tracking_generator`, `set_tracking_generator` |
 | Measurement function module | `get_instrument_module`, `select_instrument_module` |
-| Analog demodulation module | `enter_analog_demod`, `exit_analog_demod`, `get_ad_settings`, `set_ad_frequency`, `set_ad_demod_timing`, `set_ad_filters`, `set_ad_audio` |
+| Analog demodulation module | `enter_analog_demod`, `exit_analog_demod`, `get_ad_settings`, `set_ad_frequency`, `set_ad_demod_timing`, `set_ad_filters`, `set_ad_audio`, `get_demod_result` |
 | EMI function | `get_emi_settings`, `set_emi_scan_table`, `set_emi_measurement`, `get_emi_limit_line`, `set_emi_limit_line`, `delete_emi_limit_line` |
 | Measurements | `get_measurement`, `configure_measurement`, `read_measurement`, `exit_measurement`, `measure` |
 | Screenshot | `screenshot` |

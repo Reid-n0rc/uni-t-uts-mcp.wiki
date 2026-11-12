@@ -4,16 +4,15 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (6)
+## Open issues (5)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
-- [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
 - [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, plan-approved)_
 - [#186](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/186) EMI-11: emi\_run / emi\_stop \(sweep sequence control\) _(tool, needs-hardware, plan-approved)_
 - [#187](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/187) EMI-12: EMI hardware verification pass _(needs-hardware, plan-approved)_
 - [#190](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/190) AD: live probe session \(option installed? module round trip\) _(plan-approved)_
 
-## Completed issues (120)
+## Completed issues (121)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -38,6 +37,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#22](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/22) T12 \(optional\): Tracking generator tools _(tool, needs-hardware, optional, plan-approved)_
 - [#23](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/23) D1: Tools reference and README quick start _(docs, plan-approved)_
 - [#24](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/24) D2: Manual testing guide _(docs, plan-approved)_
+- [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
 - [#26](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/26) D4: Verify npm and Docker publish workflows \(dry run\) _(docs, plan-approved)_
 - [#31](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/31) Harden command denylist: embedded terminators, \*SAV, string/block parsing _(foundation, plan-approved, security)_
 - [#33](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/33) CI: move workflows off Node 20 \(actions, runtime, Dockerfile\) _(foundation, plan-approved)_

@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (23)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -27,10 +27,9 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#195](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/195) AD: display and marker tools _(plan-approved)_
 - [#196](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/196) AD: investigate remote readout of modulation results \(depth, deviation, SINAD, THD\) _(plan-approved)_
 - [#197](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/197) AD: docs, wiki and manual-testing group _(plan-approved)_
-- [#215](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/215) Record partial AD live-probe results \(issue \#190 follow-up\)
 - [#217](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/217) Fold firmware-RE T06 full command/stub audit: new denylist entries and mode-registration explanation
 
-## Completed issues (98)
+## Completed issues (99)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -130,3 +129,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#207](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/207) Confirm firmware-RE AD/options findings live, document in verified-hardware.md _(documentation)_
 - [#209](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/209) Front-panel lock: SCPI-layer root cause confirmed by firmware disassembly \(contradicts issue \#172's screenshot-is-safe c…
 - [#211](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/211) Fold firmware-RE T04 findings: 2.15s stall root cause and 44-key :KEY:LOCK? table
+- [#215](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/215) Record partial AD live-probe results \(issue \#190 follow-up\)

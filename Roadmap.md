@@ -18,7 +18,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#195](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/195) AD: display and marker tools _(plan-approved)_
 - [#197](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/197) AD: docs, wiki and manual-testing group _(plan-approved)_
 
-## Completed issues (113)
+## Completed issues (114)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -133,3 +133,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#219](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/219) Add SECURITY.md notice: UTS3036B firmware runs unauthenticated root debug agent, blank-password SSH, and a vendor phone-…
 - [#221](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/221) Document T04a finding: late -113 is a LIFO error stack \*CLS doesn't clear, not a timing delay
 - [#223](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/223) Live-verify T04a error-stack prediction: ESR/STB vs SYSTem:ERRor on parser vs setter-rejected errors
+- [#234](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/234) AD: display and marker tools

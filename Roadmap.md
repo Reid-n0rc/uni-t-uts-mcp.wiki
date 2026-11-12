@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (7)
+## Open issues (6)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -12,9 +12,8 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#186](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/186) EMI-11: emi\_run / emi\_stop \(sweep sequence control\) _(tool, needs-hardware, plan-approved)_
 - [#187](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/187) EMI-12: EMI hardware verification pass _(needs-hardware, plan-approved)_
 - [#190](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/190) AD: live probe session \(option installed? module round trip\) _(plan-approved)_
-- [#240](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/240) Live-verify the front-panel lock cycle with the owner present \(follow-up to \#210/\#216\)
 
-## Completed issues (119)
+## Completed issues (120)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -135,3 +134,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#221](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/221) Document T04a finding: late -113 is a LIFO error stack \*CLS doesn't clear, not a timing delay
 - [#223](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/223) Live-verify T04a error-stack prediction: ESR/STB vs SYSTem:ERRor on parser vs setter-rejected errors
 - [#234](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/234) AD: display and marker tools
+- [#240](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/240) Live-verify the front-panel lock cycle with the owner present \(follow-up to \#210/\#216\)

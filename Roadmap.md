@@ -4,13 +4,11 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (3)
+## Open issues (1)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
-- [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, plan-approved)_
-- [#190](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/190) AD: live probe session \(option installed? module round trip\) _(plan-approved)_
 
-## Completed issues (123)
+## Completed issues (125)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -102,6 +100,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#172](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/172) Automate front-panel lock detection and local-return so tests need no human _(plan-approved)_
 - [#173](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/173) Research: analog demodulation support _(documentation, plan-approved)_
 - [#174](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/174) Research: EMI function support _(documentation, plan-approved)_
+- [#176](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/176) EMI-1: Live probe: can the EMI module be entered, and what does the switch do _(needs-hardware, plan-approved)_
 - [#177](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/177) EMI-2: Module model in the fake analyzer and module tools \(get/select\_instrument\_module\) _(tool, plan-approved)_
 - [#178](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/178) EMI-3: Module guard for the existing SA tools _(plan-approved)_
 - [#179](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/179) EMI-4: get\_emi\_settings \(read-only EMI snapshot\) _(tool, plan-approved)_
@@ -113,6 +112,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#185](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/185) EMI-10: EMI signal list actions _(tool, plan-approved)_
 - [#186](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/186) EMI-11: emi\_run / emi\_stop \(sweep sequence control\) _(tool, needs-hardware, plan-approved)_
 - [#187](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/187) EMI-12: EMI hardware verification pass _(needs-hardware, plan-approved)_
+- [#190](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/190) AD: live probe session \(option installed? module round trip\) _(plan-approved)_
 - [#191](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/191) AD: module guard and get\_instrument\_module tool _(plan-approved)_
 - [#192](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/192) AD: enter\_analog\_demod / exit\_analog\_demod with state save and restore _(plan-approved)_
 - [#193](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/193) AD: frequency, bandwidth and demod timing tools _(plan-approved)_

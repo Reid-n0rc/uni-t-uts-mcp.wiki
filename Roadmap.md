@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (23)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -28,9 +28,8 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#196](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/196) AD: investigate remote readout of modulation results \(depth, deviation, SINAD, THD\) _(plan-approved)_
 - [#197](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/197) AD: docs, wiki and manual-testing group _(plan-approved)_
 - [#217](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/217) Fold firmware-RE T06 full command/stub audit: new denylist entries and mode-registration explanation
-- [#221](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/221) Document T04a finding: late -113 is a LIFO error stack \*CLS doesn't clear, not a timing delay
 
-## Completed issues (100)
+## Completed issues (101)
 
 - [#2](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/2) P1: Probe SCPI basics on hardware \(terminators, status, error queue\) _(phase-0, needs-hardware, plan-approved)_
 - [#3](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/3) P2: Probe trace data and screenshot formats on hardware _(phase-0, needs-hardware, plan-approved)_
@@ -132,3 +131,4 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#211](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/211) Fold firmware-RE T04 findings: 2.15s stall root cause and 44-key :KEY:LOCK? table
 - [#215](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/215) Record partial AD live-probe results \(issue \#190 follow-up\)
 - [#219](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/219) Add SECURITY.md notice: UTS3036B firmware runs unauthenticated root debug agent, blank-password SSH, and a vendor phone-…
+- [#221](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/221) Document T04a finding: late -113 is a LIFO error stack \*CLS doesn't clear, not a timing delay

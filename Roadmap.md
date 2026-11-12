@@ -4,7 +4,7 @@ The live plan is the [roadmap issue #1](https://github.com/Reid-n0rc/uni-t-uts-m
 
 What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth, sweep, detector, acquisition, trace configuration, trace data and marker tools, tool calls that are safe to run in parallel, a VXI-11 transport next to raw TCP, install from npm, the release tarball, git tag or Docker image, and tests plus continuous integration on Linux, macOS and Windows. The screenshot tool works over VXI-11. What is still to come is mostly measurements.
 
-## Open issues (21)
+## Open issues (22)
 
 - [#1](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/1) \[Epic\] Roadmap: UNI-T UTS MCP server _(epic, plan-approved)_
 - [#25](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/25) D3: Hardware verification pass _(docs, needs-hardware, plan-approved)_
@@ -27,6 +27,7 @@ What is already in place: connection, raw SCPI, frequency, amplitude, bandwidth,
 - [#195](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/195) AD: display and marker tools _(plan-approved)_
 - [#196](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/196) AD: investigate remote readout of modulation results \(depth, deviation, SINAD, THD\) _(plan-approved)_
 - [#197](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/197) AD: docs, wiki and manual-testing group _(plan-approved)_
+- [#223](https://github.com/Reid-n0rc/uni-t-uts-mcp/issues/223) Live-verify T04a error-stack prediction: ESR/STB vs SYSTem:ERRor on parser vs setter-rejected errors
 
 ## Completed issues (102)
 
